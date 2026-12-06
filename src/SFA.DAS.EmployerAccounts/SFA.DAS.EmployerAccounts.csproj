@@ -17,7 +17,7 @@
     <Compile Remove="Services\AzureDistributedLockProvider.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="AutoMapper" Version="15.1.4" />
     <PackageReference Include="Azure.Identity" Version="1.14.2" />
     <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.18.2" />
     <PackageReference Include="HMRC.ESFA.Levy.Api.Client" Version="2.0.4" />
