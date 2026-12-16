@@ -5,6 +5,7 @@ using SFA.DAS.EmployerAccounts.Web.Authentication;
 using SFA.DAS.EmployerAccounts.Web.Authorization;
 using SFA.DAS.EmployerAccounts.Web.Extensions;
 using SFA.DAS.GovUK.Auth.Authentication;
+using PolicyNames = SFA.DAS.EmployerAccounts.Web.Authentication.PolicyNames;
 
 namespace SFA.DAS.EmployerAccounts.Web.StartupExtensions;
 
