@@ -56,6 +56,16 @@ public class EmployerAccountController : BaseController
 
     [HttpGet]
     [Authorize(Policy = nameof(PolicyNames.HasEmployerViewerTransactorOwnerAccount))]
+    [Route("{HashedAccountId}/home", Name = RouteNames.EmployerAccountHome)]
+    public async Task<IActionResult> Home(string hashedAccountId)
+    {
+        var response = await _employerAccountOrchestrator.GetTaskSummary(hashedAccountId);
+
+        return View(response);
+    }
+
+    [HttpGet]
+    [Authorize(Policy = nameof(PolicyNames.HasEmployerViewerTransactorOwnerAccount))]
     [Route("create/tasklist", Order = 1, Name = RouteNames.NewEmployerAccountTaskList)]
     [Route("{HashedAccountId}/tasklist", Order = 2, Name = RouteNames.ContinueNewEmployerAccountTaskList)]
     public async Task<IActionResult> CreateAccountTaskList(string hashedAccountId)

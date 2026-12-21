@@ -6,6 +6,7 @@ using SFA.DAS.EmployerAccounts.Commands.CreateLegalEntity;
 using SFA.DAS.EmployerAccounts.Commands.RenameEmployerAccount;
 using SFA.DAS.EmployerAccounts.Queries.GetCreateAccountTaskList;
 using SFA.DAS.EmployerAccounts.Queries.GetEmployerAccount;
+using SFA.DAS.EmployerAccounts.Queries.GetTaskSummary;
 using SFA.DAS.Encoding;
 
 namespace SFA.DAS.EmployerAccounts.Web.Orchestrators;
@@ -299,6 +300,14 @@ public class EmployerAccountOrchestrator : EmployerVerificationOrchestratorBase
     public virtual void DeleteCookieData()
     {
         CookieService.Delete(CookieName);
+    }
+
+    public virtual async Task<OrchestratorResponse<TaskSummary>> GetTaskSummary(string hashedAccountId)
+    {
+        var accountId = _encodingService.Decode(hashedAccountId, EncodingType.AccountId);
+        var response = await Mediator.Send(new GetTaskSummaryQuery { AccountId = accountId });
+
+        return new OrchestratorResponse<TaskSummary> { Data = response.TaskSummary };
     }
 
     public virtual async Task<OrchestratorResponse<AccountTaskListViewModel>> GetCreateAccountTaskList(string hashedAccountId, string userRef)

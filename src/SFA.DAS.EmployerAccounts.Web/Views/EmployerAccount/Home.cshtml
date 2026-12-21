@@ -1,0 +1,103 @@
+@using SFA.DAS.EmployerAccounts.Models.Account
+@inject IUrlActionHelper UrlHelpers
+@model OrchestratorResponse<TaskSummary>
+
+@{
+    ViewBag.Title = "Home";
+    ViewBag.Section = "home";
+    ViewBag.PageID = "page-employer-account-home";
+    ViewBag.GaData.Vpv = "/accounts/home";
+    ViewBag.ZenDeskLabel = "eas-homepage";
+
+    var tasks = Model.Data;
+}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-3">Action to complete</h1>
+
+        @if (tasks.UnableToGetTasks)
+        {
+            <p class="govuk-body">Sorry, there is a problem with the service. We cannot display your actions to complete right now. Try again later.</p>
+        }
+        else if (!tasks.HasAnyTask())
+        {
+            <p class="govuk-body">Actions you need to complete will be shown here. These can include:</p>
+            <ul class="govuk-list govuk-list--bullet">
+                <li>approving a new learner</li>
+                <li>approving changes to learner details</li>
+                <li>adding PAYE schemes</li>
+            </ul>
+            <p class="govuk-body">There are no actions for you to complete right now.</p>
+        }
+        else
+        {
+            <ul class="govuk-list govuk-list--spaced">
+                @if (tasks.ShowLevyDeclarationTask)
+                {
+                    <li>Levy declaration due by 19 @DateTime.Now.ToString("MMMM")</li>
+                }
+                @if (tasks.NumberOfApprenticesToReview > 0)
+                {
+                    <li>
+                        <a href="@UrlHelpers.EmployerCommitmentsV2Action("apprentices")" class="govuk-link govuk-link--no-visited-state">
+                            View @tasks.NumberOfApprenticesToReview learner change@(tasks.NumberOfApprenticesToReview > 1 ? "s" : "") to approve
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberOfCohortsReadyToReview > 0)
+                {
+                    <li>
+                        <a href="@UrlHelpers.EmployerCommitmentsV2Action("unapproved/review")" class="govuk-link govuk-link--no-visited-state">
+                            View @tasks.NumberOfCohortsReadyToReview learner request@(tasks.NumberOfCohortsReadyToReview > 1 ? "s" : "") to approve
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberOfTransferRequestToReview > 0)
+                {
+                    <li>
+                        <a href="@UrlHelpers.EmployerFinanceAction("transfers/connections")" class="govuk-link govuk-link--no-visited-state">
+                            View @tasks.NumberOfTransferRequestToReview transfer request@(tasks.NumberOfTransferRequestToReview > 1 ? "s" : "") received
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberOfTransferPledgeApplicationsApproved > 0)
+                {
+                    var count = tasks.NumberOfTransferPledgeApplicationsApproved;
+                    var path = count == 1 ? $"applications/{tasks.SingleApprovedTransferApplicationHashedId}" : "applications";
+                    <li>
+                        <a href="@UrlHelpers.LevyTransfersMatchingAction(path)" class="govuk-link govuk-link--no-visited-state">
+                            View @count transfer@(count > 1 ? "s" : "") to accept
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberOfPendingTransferConnections > 0)
+                {
+                    <li>
+                        <a href="@UrlHelpers.EmployerFinanceAction("transfers/connections")" class="govuk-link govuk-link--no-visited-state">
+                            View @tasks.NumberOfPendingTransferConnections connection request@(tasks.NumberOfPendingTransferConnections > 1 ? "s" : "") to approve
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberTransferPledgeApplicationsToReview > 0)
+                {
+                    <li>
+                        <a href="@UrlHelpers.LevyTransfersMatchingAction("pledges")" class="govuk-link govuk-link--no-visited-state">
+                            View @tasks.NumberTransferPledgeApplicationsToReview transfer pledge application@(tasks.NumberTransferPledgeApplicationsToReview > 1 ? "s" : "") awaiting approval
+                        </a>
+                    </li>
+                }
+                @if (tasks.NumberOfAcceptedTransferPledgeApplicationsWithNoApprentices > 0)
+                {
+                    var count = tasks.NumberOfAcceptedTransferPledgeApplicationsWithNoApprentices;
+                    var path = count == 1 ? $"applications/{tasks.SingleAcceptedTransferPledgeApplicationHashedIdWithNoApprentices}" : "applications";
+                    <li>
+                        <a href="@UrlHelpers.LevyTransfersMatchingAction(path)" class="govuk-link govuk-link--no-visited-state">
+                            View @count transfer@(count > 1 ? "s" : "") available to add a learner
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
