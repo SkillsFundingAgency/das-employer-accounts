@@ -20,7 +20,7 @@
 			<Version>4.20.70</Version>
 		</PackageReference>
 		<PackageReference Include="Newtonsoft.Json">
-			<Version>13.0.3</Version>
+			<Version>13.0.4</Version>
 		</PackageReference>
 		<PackageReference Include="NUnit">
 			<Version>4.2.1</Version>

@@ -9,7 +9,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.ApplicationInsights;
 using Microsoft.FeatureManagement;
 using NServiceBus.ObjectBuilder.MSDependencyInjection;
-using SFA.DAS.AutoConfiguration.DependencyResolution;
 using SFA.DAS.Employer.Shared.UI;
 using SFA.DAS.EmployerAccounts.AppStart;
 using SFA.DAS.EmployerAccounts.Data;
@@ -65,7 +64,6 @@ public class Startup
 
         services.AddOrchestrators();
         services.AddAutoMapper(typeof(Startup).Assembly, typeof(AccountMappings).Assembly);
-        services.AddAutoConfiguration();
         services.AddDatabaseRegistration();
         services.AddDataRepositories();
         services.AddApplicationServices();
