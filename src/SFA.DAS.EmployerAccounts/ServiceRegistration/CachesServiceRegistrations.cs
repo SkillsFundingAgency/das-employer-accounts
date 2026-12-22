@@ -1,5 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using SFA.DAS.AutoConfiguration;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using SFA.DAS.Caches;
 using SFA.DAS.EmployerAccounts.Configuration;
 
@@ -14,10 +14,10 @@ public static class CachesServiceRegistrations
 
         services.AddSingleton(s =>
         {
-            var environment = s.GetService<IEnvironmentService>();
-            var config = s.GetService<EmployerAccountsConfiguration>();
+            var configuration = s.GetRequiredService<IConfiguration>();
+            var config = s.GetRequiredService<EmployerAccountsConfiguration>();
 
-            return environment.IsCurrent(DasEnv.LOCAL)
+            return configuration.IsLocal()
                 ? new LocalDevCache() as IDistributedCache
                 : new RedisCache(config.RedisConnectionString);
         });

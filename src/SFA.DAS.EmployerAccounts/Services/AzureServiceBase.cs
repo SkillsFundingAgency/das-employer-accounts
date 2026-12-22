@@ -3,18 +3,15 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.WindowsAzure.Storage;
 using Newtonsoft.Json;
-using SFA.DAS.AutoConfiguration;
 
 namespace SFA.DAS.EmployerAccounts.Services;
 
 public abstract class AzureServiceBase<T, TLogger>
 {
-    private readonly IAutoConfigurationService _autoConfigurationService;
     private readonly IConfiguration _configuration;
 
-    protected AzureServiceBase(IAutoConfigurationService autoConfigurationService, IConfiguration configuration)
+    protected AzureServiceBase(IConfiguration configuration)
     {
-        _autoConfigurationService = autoConfigurationService;
         _configuration = configuration;
     }
 
@@ -34,11 +31,6 @@ public abstract class AzureServiceBase<T, TLogger>
                     : JsonConvert.DeserializeObject<T>(value);
             }
         }
-    }
-
-    public virtual T GetDataFromTableStorage()
-    {
-        return _autoConfigurationService.Get<T>(ConfigurationName);
     }
 
     public async Task<MemoryStream> StreamDataFromBlobStorage(string containerName, string blobName)
